@@ -49,6 +49,8 @@ const btnLimpiar = document.getElementById("btn-limpiar");
 const selectGenero = document.getElementById("filtro-genero");
 const contador = document.getElementById("contador-resultados");
 const checkSoloFavoritos = document.getElementById("solo-favoritos");
+const inputCalificacion = document.getElementById("calificacion-minima");
+const valorCalificacion = document.getElementById("valor-calificacion");
 
 // HU-04: favoritos guardados en localStorage (por título)
 const CLAVE_FAVORITOS = "peliculasFavoritas";
@@ -115,7 +117,9 @@ function aplicarFiltros() {
       generoSeleccionado === "Todos" || peli.genero === generoSeleccionado;
     const coincideFavorito =
       !checkSoloFavoritos.checked || favoritos.has(peli.titulo);
-    return coincideTitulo && coincideGenero && coincideFavorito;
+    const coincideCalificacion =
+      peli.calificacion >= Number(inputCalificacion.value);
+    return coincideTitulo && coincideGenero && coincideFavorito && coincideCalificacion;
   });
 
     const ordenadas = ordenarLista(filtradas);
@@ -125,6 +129,10 @@ function aplicarFiltros() {
 inputBuscador.addEventListener("input", aplicarFiltros);
 selectGenero.addEventListener("change", aplicarFiltros);
 checkSoloFavoritos.addEventListener("change", aplicarFiltros);
+inputCalificacion.addEventListener("input", () => {
+  valorCalificacion.textContent = inputCalificacion.value;
+  aplicarFiltros();
+});
 
 contenedor.addEventListener("click", (e) => {
   const boton = e.target.closest(".btn-favorito");
@@ -148,6 +156,8 @@ btnLimpiar.addEventListener("click", () => {
   inputBuscador.value = "";
   selectGenero.value = "Todos";
   checkSoloFavoritos.checked = false;
+  inputCalificacion.value = "0";
+  valorCalificacion.textContent = "0";
   if (selectOrdenar) {
     selectOrdenar.value = "defecto";
   }

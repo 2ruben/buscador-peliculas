@@ -172,3 +172,18 @@ h1 {
 .modal-cerrar:hover {
   background-color: #1d4ed8;
 }
+
+
+/* HU-06: filtro por calificación mínima */
+.filtro-calificacion {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  color: #cbd5e1;
+}
+
+.filtro-calificacion input[type="range"] {
+  accent-color: #f59e0b;
+  cursor: pointer;
+}
