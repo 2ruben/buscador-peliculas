@@ -115,3 +115,60 @@ h1 {
   color: #cbd5e1;
   cursor: pointer;
 }
+
+
+/* HU-05: detalle de película */
+.tarjeta {
+  cursor: pointer;
+}
+
+.modal {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: rgba(0, 0, 0, 0.7);
+  padding: 20px;
+  z-index: 10;
+}
+
+.modal[hidden] {
+  display: none;
+}
+
+.modal-contenido {
+  background-color: #1e293b;
+  border: 1px solid #334155;
+  border-top: 4px solid #38bdf8;
+  border-radius: 10px;
+  padding: 24px;
+  width: 100%;
+  max-width: 420px;
+  color: #f8fafc;
+}
+
+.modal-contenido h2 {
+  margin-top: 0;
+  color: #38bdf8;
+}
+
+.modal-contenido p {
+  color: #cbd5e1;
+  line-height: 1.5;
+}
+
+.modal-cerrar {
+  float: right;
+  padding: 6px 12px;
+  border: none;
+  border-radius: 8px;
+  background-color: #2563eb;
+  color: #ffffff;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.modal-cerrar:hover {
+  background-color: #1d4ed8;
+}

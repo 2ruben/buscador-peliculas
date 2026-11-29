@@ -88,6 +88,7 @@ function mostrarPeliculas(lista) {
     const div = document.createElement("div");
     const esFavorita = favoritos.has(peli.titulo);
     div.className = "tarjeta" + (esFavorita ? " favorita" : "");
+    div.dataset.titulo = peli.titulo;
     div.innerHTML = `
       <button type="button" class="btn-favorito" data-titulo="${peli.titulo}"
         aria-pressed="${esFavorita}"
@@ -127,7 +128,12 @@ checkSoloFavoritos.addEventListener("change", aplicarFiltros);
 
 contenedor.addEventListener("click", (e) => {
   const boton = e.target.closest(".btn-favorito");
-  if (!boton) return;
+  if (!boton) {
+    // HU-05: clic en la tarjeta abre el detalle
+    const tarjeta = e.target.closest(".tarjeta");
+    if (tarjeta) abrirDetalle(tarjeta.dataset.titulo);
+    return;
+  }
   const titulo = boton.dataset.titulo;
   if (favoritos.has(titulo)) {
     favoritos.delete(titulo);
@@ -184,3 +190,31 @@ if (selectOrdenar) {
 if (selectOrdenar) {
   selectOrdenar.value = "defecto";
 }
+
+// HU-05: ventana de detalle de la película
+const modal = document.getElementById("modal-detalle");
+const btnCerrarModal = document.getElementById("modal-cerrar");
+
+function abrirDetalle(titulo) {
+  const peli = peliculas.find(p => p.titulo === titulo);
+  if (!peli) return;
+  document.getElementById("modal-titulo").textContent = peli.titulo;
+  document.getElementById("modal-anio").textContent = peli.anio;
+  document.getElementById("modal-genero").textContent = peli.genero;
+  document.getElementById("modal-calificacion").textContent = `${peli.calificacion}/10`;
+  document.getElementById("modal-sinopsis").textContent = peli.sinopsis;
+  modal.hidden = false;
+  btnCerrarModal.focus();
+}
+
+function cerrarDetalle() {
+  modal.hidden = true;
+}
+
+btnCerrarModal.addEventListener("click", cerrarDetalle);
+modal.addEventListener("click", (e) => {
+  if (e.target === modal) cerrarDetalle();
+});
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape" && !modal.hidden) cerrarDetalle();
+});
