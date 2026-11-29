@@ -48,6 +48,28 @@ const inputBuscador = document.getElementById("buscador");
 const btnLimpiar = document.getElementById("btn-limpiar");
 const selectGenero = document.getElementById("filtro-genero");
 const contador = document.getElementById("contador-resultados");
+const checkSoloFavoritos = document.getElementById("solo-favoritos");
+
+// HU-04: favoritos guardados en localStorage (por título)
+const CLAVE_FAVORITOS = "peliculasFavoritas";
+
+function cargarFavoritos() {
+  try {
+    return new Set(JSON.parse(localStorage.getItem(CLAVE_FAVORITOS)) || []);
+  } catch (e) {
+    return new Set();
+  }
+}
+
+function guardarFavoritos() {
+  try {
+    localStorage.setItem(CLAVE_FAVORITOS, JSON.stringify([...favoritos]));
+  } catch (e) {
+    // Si el almacenamiento no está disponible, se mantiene solo en memoria
+  }
+}
+
+const favoritos = cargarFavoritos();
 
 function mostrarPeliculas(lista) {
   contenedor.innerHTML = "";
@@ -64,8 +86,14 @@ function mostrarPeliculas(lista) {
 
   lista.forEach(peli => {
     const div = document.createElement("div");
-    div.className = "tarjeta";
+    const esFavorita = favoritos.has(peli.titulo);
+    div.className = "tarjeta" + (esFavorita ? " favorita" : "");
     div.innerHTML = `
+      <button type="button" class="btn-favorito" data-titulo="${peli.titulo}"
+        aria-pressed="${esFavorita}"
+        aria-label="${esFavorita ? "Quitar de favoritos" : "Marcar como favorita"}">
+        ${esFavorita ? "★" : "☆"}
+      </button>
       <h3>${peli.titulo}</h3>
       <p><strong>Año:</strong> ${peli.anio}</p>
       <p><strong>Género:</strong> ${peli.genero}</p>
@@ -84,7 +112,9 @@ function aplicarFiltros() {
     const coincideTitulo = peli.titulo.toLowerCase().includes(texto);
     const coincideGenero =
       generoSeleccionado === "Todos" || peli.genero === generoSeleccionado;
-    return coincideTitulo && coincideGenero;
+    const coincideFavorito =
+      !checkSoloFavoritos.checked || favoritos.has(peli.titulo);
+    return coincideTitulo && coincideGenero && coincideFavorito;
   });
 
     const ordenadas = ordenarLista(filtradas);
@@ -93,10 +123,25 @@ function aplicarFiltros() {
 
 inputBuscador.addEventListener("input", aplicarFiltros);
 selectGenero.addEventListener("change", aplicarFiltros);
+checkSoloFavoritos.addEventListener("change", aplicarFiltros);
+
+contenedor.addEventListener("click", (e) => {
+  const boton = e.target.closest(".btn-favorito");
+  if (!boton) return;
+  const titulo = boton.dataset.titulo;
+  if (favoritos.has(titulo)) {
+    favoritos.delete(titulo);
+  } else {
+    favoritos.add(titulo);
+  }
+  guardarFavoritos();
+  aplicarFiltros();
+});
 
 btnLimpiar.addEventListener("click", () => {
   inputBuscador.value = "";
   selectGenero.value = "Todos";
+  checkSoloFavoritos.checked = false;
   if (selectOrdenar) {
     selectOrdenar.value = "defecto";
   }
