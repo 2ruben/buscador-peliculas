@@ -1,0 +1,103 @@
+const peliculas = [
+  {
+    titulo: "Inception",
+    anio: 2010,
+    genero: "Ciencia Ficción",
+    calificacion: 8.8,
+    sinopsis: "Un ladrón que roba secretos mediante sueños recibe el encargo de implantar una idea."
+  },
+  {
+    titulo: "Interstellar",
+    anio: 2014,
+    genero: "Ciencia Ficción",
+    calificacion: 8.7,
+    sinopsis: "Un grupo de exploradores viaja a través de un agujero de gusano en busca de un nuevo hogar."
+  },
+  {
+    titulo: "El Padrino",
+    anio: 1972,
+    genero: "Drama",
+    calificacion: 9.2,
+    sinopsis: "El patriarca de una familia de la mafia cede el control de su imperio clandestino a su hijo menor."
+  },
+  {
+    titulo: "Parasite",
+    anio: 2019,
+    genero: "Suspenso",
+    calificacion: 8.5,
+    sinopsis: "Una familia de bajos recursos se infiltra poco a poco en el hogar de una familia adinerada."
+  },
+  {
+    titulo: "Toy Story",
+    anio: 1995,
+    genero: "Animación",
+    calificacion: 8.3,
+    sinopsis: "Los juguetes de un niño cobran vida cuando nadie los ve y enfrentan la llegada de un nuevo rival."
+  },
+  {
+    titulo: "Gladiador",
+    anio: 2000,
+    genero: "Acción",
+    calificacion: 8.5,
+    sinopsis: "Un general romano traicionado es reducido a la esclavitud y lucha como gladiador para vengarse."
+  }
+];
+
+const contenedor = document.getElementById("contenedor-peliculas");
+const inputBuscador = document.getElementById("buscador");
+const btnLimpiar = document.getElementById("btn-limpiar");
+const selectGenero = document.getElementById("filtro-genero");
+const contador = document.getElementById("contador-resultados");
+
+function mostrarPeliculas(lista) {
+  contenedor.innerHTML = "";
+  contador.textContent = `${lista.length} película(s) encontrada(s)`;
+
+  if (lista.length === 0) {
+    contenedor.innerHTML = `
+      <div class="sin-resultados">
+        No se encontraron películas con ese criterio.
+      </div>
+    `;
+    return;
+  }
+
+  lista.forEach(peli => {
+    const div = document.createElement("div");
+    div.className = "tarjeta";
+    div.innerHTML = `
+      <h3>${peli.titulo}</h3>
+      <p><strong>Año:</strong> ${peli.anio}</p>
+      <p><strong>Género:</strong> ${peli.genero}</p>
+      <p><strong>Calificación:</strong> ${peli.calificacion}/10</p>
+      <p>${peli.sinopsis}</p>
+    `;
+    contenedor.appendChild(div);
+  });
+}
+
+function aplicarFiltros() {
+  const texto = inputBuscador.value.trim().toLowerCase();
+  const generoSeleccionado = selectGenero.value;
+
+  const filtradas = peliculas.filter(peli => {
+    const coincideTitulo = peli.titulo.toLowerCase().includes(texto);
+    const coincideGenero =
+      generoSeleccionado === "Todos" || peli.genero === generoSeleccionado;
+    return coincideTitulo && coincideGenero;
+  });
+
+  mostrarPeliculas(filtradas);
+}
+
+inputBuscador.addEventListener("input", aplicarFiltros);
+selectGenero.addEventListener("change", aplicarFiltros);
+
+btnLimpiar.addEventListener("click", () => {
+  inputBuscador.value = "";
+  selectGenero.value = "Todos";
+  aplicarFiltros();
+  inputBuscador.focus();
+});
+
+mostrarPeliculas(peliculas);

@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Buscador de Películas</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <h1>Catálogo de Películas</h1>
+
+    <div class="controles">
+      <input type="text" id="buscador" placeholder="Buscar por título...">
+      <button type="button" id="btn-limpiar">Limpiar</button>
+
+      <select id="filtro-genero" aria-label="Filtrar por género">
+        <option value="Todos">Todos los géneros</option>
+        <option value="Ciencia Ficción">Ciencia Ficción</option>
+        <option value="Drama">Drama</option>
+        <option value="Suspenso">Suspenso</option>
+        <option value="Animación">Animación</option>
+        <option value="Acción">Acción</option>
+      </select>
+    </div>
+  </header>
+
+  <main>
+    <p id="contador-resultados"></p>
+    <div id="contenedor-peliculas"></div>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
