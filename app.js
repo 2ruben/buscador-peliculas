@@ -87,7 +87,8 @@ function aplicarFiltros() {
     return coincideTitulo && coincideGenero;
   });
 
-  mostrarPeliculas(filtradas);
+    const ordenadas = ordenarLista(filtradas);
+    mostrarPeliculas(ordenadas);
 }
 
 inputBuscador.addEventListener("input", aplicarFiltros);
@@ -96,8 +97,45 @@ selectGenero.addEventListener("change", aplicarFiltros);
 btnLimpiar.addEventListener("click", () => {
   inputBuscador.value = "";
   selectGenero.value = "Todos";
+  if (selectOrdenar) {
+    selectOrdenar.value = "defecto";
+  }
   aplicarFiltros();
   inputBuscador.focus();
 });
 
 mostrarPeliculas(peliculas);
+
+const selectOrdenar = document.getElementById("ordenar-peliculas");
+
+function ordenarLista(lista) {
+  const copia = [...lista];
+  const criterio = selectOrdenar ? selectOrdenar.value : "defecto";
+
+  if (criterio === "anio-desc") {
+    return copia.sort((a, b) => b.anio - a.anio);
+  }
+  if (criterio === "anio-asc") {
+    return copia.sort((a, b) => a.anio - b.anio);
+  }
+  if (criterio === "calificacion-desc") {
+    return copia.sort((a, b) => (b.calificacion ?? 0) - (a.calificacion ?? 0));
+  }
+
+  return copia;
+}
+
+if (selectOrdenar) {
+  selectOrdenar.addEventListener("change", () => {
+    // Llama aquí a la misma función que actualiza tu catálogo (por ejemplo, aplicarFiltros())
+    if (typeof aplicarFiltros === "function") {
+      aplicarFiltros();
+    } else {
+      mostrarPeliculas(ordenarLista(peliculas));
+    }
+  });
+}
+
+if (selectOrdenar) {
+  selectOrdenar.value = "defecto";
+}
