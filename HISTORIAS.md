@@ -10,6 +10,7 @@ Cada historia se implementa en su propia rama y se integra a `main` mediante pul
 | HU-03 | Ordenar películas por año y calificación | Ruben | `mis-historias-hu01-03` | Implementada |
 | HU-04 | Marcar películas como favoritas | Maryith (`Maryithg`) | `hu-04-favoritos` | Implementada |
 | HU-05 | Ver el detalle de una película | Maryith (`Maryithg`) | `hu-05-detalle` | Implementada |
+| HU-06 | Filtrar películas por calificación mínima | Junior (`junior-0731`) | `hu-06-calificacion-minima` | Implementada |
 
 ---
 
@@ -91,4 +92,21 @@ Cada historia se implementa en su propia rama y se integra a `main` mediante pul
 - La ventana respeta el tema oscuro de HU-01.
 
 **Commit:** `511e4cd` – hu-05: ver detalle de la pelicula en una ventana modal
+**Archivos:** `index.html`, `app.js`, `styles.css`
+
+---
+
+## HU-06: Filtrar películas por calificación mínima
+
+**Como** usuario del buscador,
+**quiero** indicar una calificación mínima,
+**para** ver solo las películas mejor valoradas.
+
+**Criterios de aceptación**
+- Existe un control deslizante "Calificación mínima" de 0 a 10, en pasos de 0,5.
+- El valor elegido se muestra junto al control y la lista se actualiza de inmediato.
+- El filtro se combina con la búsqueda por título, el género, los favoritos y el orden.
+- El botón "Limpiar" devuelve la calificación mínima a 0.
+
+**Tipo de mantenimiento:** perfectivo (nueva funcionalidad solicitada por el usuario).
 **Archivos:** `index.html`, `app.js`, `styles.css`
