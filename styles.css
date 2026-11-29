@@ -18,7 +18,7 @@ h1 {
 
 #buscador {
   padding: 10px 14px;
-  width: 280px;
+  width: 320px;
   border: 1px solid #475569;
   border-radius: 8px;
   background-color: #1e293b;
@@ -57,4 +57,27 @@ h1 {
   margin: 6px 0;
   font-size: 14px;
   color: #cbd5e1;
+}
+
+.controles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: center;
+  align-items: center;
+}
+
+#btn-limpiar {
+  padding: 10px 16px;
+  border: none;
+  border-radius: 8px;
+  background-color: #2563eb;
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+#btn-limpiar:hover {
+  background-color: #1d4ed8;
 }
