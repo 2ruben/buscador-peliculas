@@ -81,3 +81,37 @@ h1 {
 #btn-limpiar:hover {
   background-color: #1d4ed8;
 }
+
+/* HU-04: favoritos */
+.tarjeta {
+  position: relative;
+}
+
+.tarjeta.favorita {
+  border-top-color: #facc15;
+}
+
+.btn-favorito {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  background: none;
+  border: none;
+  font-size: 22px;
+  line-height: 1;
+  color: #facc15;
+  cursor: pointer;
+}
+
+.btn-favorito:hover {
+  transform: scale(1.2);
+}
+
+.solo-favoritos {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+  color: #cbd5e1;
+  cursor: pointer;
+}
