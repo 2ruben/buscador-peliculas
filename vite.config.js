@@ -1,8 +1,10 @@
 import { defineConfig } from 'vite'
+import react from '@vitejs/plugin-react'
 
-// Fase 0: solo se configura el entorno de pruebas (jsdom simula el navegador).
-// En la oleada 1 se agrega el plugin de React y la configuración del sitio.
 export default defineConfig({
+  plugins: [react()],
+  // Rutas relativas: el sitio funciona igual en local y en GitHub Pages.
+  base: './',
   test: {
     environment: 'jsdom',
   },
