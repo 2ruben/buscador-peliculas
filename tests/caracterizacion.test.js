@@ -20,9 +20,8 @@ const TODAS = ['catalogo', 'HU-01', 'HU-02', 'HU-03', 'HU-04', 'HU-05', 'HU-06',
 // Oleada 1 agrega aquí la versión React; las oleadas 2 y 3 amplían su lista "cubre".
 const OBJETIVOS = [
   { nombre: 'legacy v1.0-vanilla', montar: montarLegacy, desmontar: desmontarLegacy, css: 'public/legacy/styles.css', cubre: TODAS },
-  // Oleada 1: base React (catálogo y tema oscuro).
-  { nombre: 'react v2.0', montar: montarReact, desmontar: desmontarReact, css: 'src/styles.css', cubre: ['catalogo', 'HU-01'] },
-]
+  // Oleadas 1 y 2: catálogo, tema oscuro, búsqueda, orden y calificación mínima.
+  { nombre: 'react v2.0', montar: montarReact, desmontar: desmontarReact, css: 'src/styles.css', cubre: ['catalogo', 'HU-01', 'HU-02', 'HU-03', 'HU-06'] },]
 
 const $ = (selector) => document.querySelector(selector)
 const tarjetas = () => [...document.querySelectorAll('.tarjeta')]
