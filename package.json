@@ -1,0 +1,19 @@
+{
+  "name": "buscador-peliculas",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Buscador de películas. Migración de HTML/CSS/JS puro a React + Vite (Actividad 6, Mantenimiento de Software)",
+  "type": "module",
+  "scripts": {
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "devDependencies": {
+    "@testing-library/dom": "^10.4.2",
+    "jsdom": "^31.0.1",
+    "vitest": "^5.1.2"
+  },
+  "engines": {
+    "node": ">=22.12.0"
+  }
+}
