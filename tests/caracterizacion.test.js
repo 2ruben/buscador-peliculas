@@ -12,7 +12,7 @@
 // #modal-titulo).
 import { describe, it, expect, beforeEach, afterEach } from 'vitest'
 import { fireEvent } from '@testing-library/dom'
-import { montarLegacy, desmontarLegacy, leerArchivo } from './montaje.js'
+import { montarLegacy, desmontarLegacy, montarReact, desmontarReact, leerArchivo } from './montaje.js'
 
 const TODAS = ['catalogo', 'HU-01', 'HU-02', 'HU-03', 'HU-04', 'HU-05', 'HU-06', 'datos']
 
@@ -20,6 +20,8 @@ const TODAS = ['catalogo', 'HU-01', 'HU-02', 'HU-03', 'HU-04', 'HU-05', 'HU-06',
 // Oleada 1 agrega aquí la versión React; las oleadas 2 y 3 amplían su lista "cubre".
 const OBJETIVOS = [
   { nombre: 'legacy v1.0-vanilla', montar: montarLegacy, desmontar: desmontarLegacy, css: 'public/legacy/styles.css', cubre: TODAS },
+  // Oleada 1: base React (catálogo y tema oscuro).
+  { nombre: 'react v2.0', montar: montarReact, desmontar: desmontarReact, css: 'src/styles.css', cubre: ['catalogo', 'HU-01'] },
 ]
 
 const $ = (selector) => document.querySelector(selector)

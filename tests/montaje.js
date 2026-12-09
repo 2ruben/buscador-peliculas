@@ -3,6 +3,8 @@
 // original (legacy) y para la versión migrada (React), y así comparan su comportamiento.
 import fs from 'node:fs'
 import path from 'node:path'
+import { createElement } from 'react'
+import { render, cleanup } from '@testing-library/react'
 
 const raiz = process.cwd()
 const leer = (ruta) => fs.readFileSync(path.join(raiz, ruta), 'utf8')
@@ -17,6 +19,20 @@ export async function montarLegacy() {
 }
 
 export function desmontarLegacy() {
+  document.body.innerHTML = ''
+}
+
+// Versión migrada (React): se renderiza el componente <App /> en un contenedor #root.
+export async function montarReact() {
+  const { default: App } = await import('../src/App.jsx')
+  const root = document.createElement('div')
+  root.id = 'root'
+  document.body.appendChild(root)
+  render(createElement(App), { container: root })
+}
+
+export function desmontarReact() {
+  cleanup()
   document.body.innerHTML = ''
 }
 
