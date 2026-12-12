@@ -30,6 +30,11 @@ export default function Controles({ filtros, onCambiar, onLimpiar }) {
         <option value="calificacion-desc">Mejor calificación</option>
       </select>
 
+      <label className="solo-favoritos">
+        <input type="checkbox" id="solo-favoritos" checked={filtros.soloFavoritos}
+          onChange={(e) => onCambiar({ ...filtros, soloFavoritos: e.target.checked })} /> Solo favoritos
+      </label>
+
       <label htmlFor="calificacion-minima" className="filtro-calificacion">
         Calificación mínima: <span id="valor-calificacion">{filtros.calificacionMinima}</span>
         <input type="range" id="calificacion-minima" min="0" max="10" step="0.5"
