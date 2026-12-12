@@ -1,5 +1,5 @@
 // Lógica pura de filtrado y orden (sin React), fácil de probar y de reutilizar.
-export const FILTROS_INICIALES = { texto: '', genero: 'Todos', orden: 'defecto', calificacionMinima: 0 }
+export const FILTROS_INICIALES = { texto: '', genero: 'Todos', orden: 'defecto', calificacionMinima: 0, soloFavoritos: false }
 
 export function filtrarPeliculas(peliculas, { texto, genero, calificacionMinima }, esVisibleExtra = () => true) {
   const buscado = texto.trim().toLowerCase()
